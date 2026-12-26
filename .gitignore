@@ -11,7 +11,3 @@ playwright-report/
 .private/
 internal/
 *.zip
-original/
-deliverables/
-dist/
-*.webp

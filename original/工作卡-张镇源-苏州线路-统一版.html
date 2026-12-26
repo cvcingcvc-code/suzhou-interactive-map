@@ -1,0 +1,404 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>工作卡｜张镇源苏州线路统一版</title>
+  <style>
+    :root {
+      --blue: #1f5f9d;
+      --blue-soft: #eaf3fb;
+      --ink: #1e2b36;
+      --muted: #687887;
+      --line: #d8e0e8;
+      --paper: #f7f9fb;
+      --white: #ffffff;
+      --green: #2f7b5e;
+      --orange: #b86b2b;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      color: var(--ink);
+      background: var(--paper);
+      font-family: "Microsoft YaHei", "PingFang SC", ui-sans-serif, sans-serif;
+      line-height: 1.6;
+    }
+    .page {
+      width: min(980px, calc(100% - 32px));
+      margin: 0 auto;
+      padding: 30px 0 48px;
+    }
+    .card {
+      overflow: hidden;
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      background: var(--white);
+      box-shadow: 0 16px 44px rgba(32, 56, 78, .08);
+    }
+    .header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 24px;
+      padding: 30px 34px 24px;
+      border-bottom: 1px solid var(--line);
+      background: linear-gradient(115deg, #f7fbff, #fff);
+    }
+    .eyebrow {
+      margin: 0 0 6px;
+      color: var(--blue);
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: .14em;
+    }
+    h1 {
+      margin: 0;
+      font-size: clamp(26px, 4vw, 42px);
+      letter-spacing: -.04em;
+      line-height: 1.18;
+    }
+    .code {
+      flex: 0 0 auto;
+      padding: 7px 11px;
+      border: 1px solid #bcd4ea;
+      border-radius: 999px;
+      color: var(--blue);
+      background: var(--blue-soft);
+      font-size: 12px;
+      white-space: nowrap;
+    }
+    .summary {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 1px;
+      background: var(--line);
+      border-bottom: 1px solid var(--line);
+    }
+    .summary-item {
+      padding: 18px 22px;
+      background: var(--white);
+    }
+    .summary-item small {
+      display: block;
+      margin-bottom: 4px;
+      color: var(--muted);
+      font-size: 12px;
+    }
+    .summary-item strong { font-size: 18px; }
+    .content { padding: 28px 34px 34px; }
+    .section { margin-top: 26px; }
+    .section:first-child { margin-top: 0; }
+    .section h2 {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin: 0 0 12px;
+      font-size: 18px;
+    }
+    .section h2::before {
+      width: 5px;
+      height: 20px;
+      border-radius: 999px;
+      background: var(--blue);
+      content: "";
+    }
+    .section p { margin: 0; color: var(--muted); }
+    ul { margin: 0; padding-left: 1.35em; }
+    li { margin: 5px 0; }
+    .milestones {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+    }
+    .milestone {
+      padding: 18px;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      background: #fbfcfd;
+    }
+    .milestone .week {
+      display: inline-block;
+      margin-bottom: 8px;
+      padding: 4px 9px;
+      border-radius: 999px;
+      color: var(--blue);
+      background: var(--blue-soft);
+      font-size: 12px;
+      font-weight: 800;
+    }
+    .milestone h3 { margin: 0 0 6px; font-size: 16px; }
+    .milestone p { font-size: 14px; }
+    .budget {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+    .money {
+      padding: 18px;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      background: #fff;
+    }
+    .money.total { border-color: #b9d4ed; background: #f3f8fd; }
+    .money small { display: block; color: var(--muted); font-size: 12px; }
+    .money strong { display: block; margin-top: 4px; font-size: 28px; }
+    .money em { color: var(--muted); font-size: 12px; font-style: normal; }
+    .scope {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+    .scope-box {
+      padding: 17px 18px;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+    }
+    .scope-box h3 { margin: 0 0 8px; font-size: 15px; }
+    .scope-box p { font-size: 14px; }
+    .scope-box.add h3 { color: var(--green); }
+    .scope-box.out h3 { color: var(--orange); }
+    .module-table-wrap { overflow-x: auto; }
+    .module-table {
+      width: 100%;
+      min-width: 680px;
+      border-collapse: collapse;
+      border: 1px solid var(--line);
+      font-size: 13px;
+    }
+    .module-table th,
+    .module-table td {
+      padding: 11px 12px;
+      border-bottom: 1px solid var(--line);
+      text-align: left;
+      vertical-align: top;
+    }
+    .module-table th {
+      color: var(--muted);
+      background: #f5f8fb;
+      font-weight: 700;
+    }
+    .module-table td { color: var(--muted); }
+    .module-table tbody tr:last-child td { border-bottom: 0; }
+    .module-table .total td { color: var(--ink); background: #f3f8fd; font-weight: 700; }
+    .approval {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+      margin-top: 28px;
+      padding-top: 20px;
+      border-top: 1px solid var(--line);
+    }
+    .approval-box {
+      min-height: 76px;
+      padding: 14px 16px;
+      border: 1px dashed #b9c5d0;
+      border-radius: 10px;
+      color: var(--muted);
+      font-size: 13px;
+    }
+    .approval-box strong { display: block; margin-bottom: 8px; color: var(--ink); }
+    .note {
+      margin-top: 22px;
+      padding: 12px 14px;
+      border-radius: 9px;
+      color: #6f5c3a;
+      background: #fff8e9;
+      font-size: 13px;
+    }
+    .notice {
+      margin-top: 14px;
+      padding: 14px 16px;
+      border: 1px solid #e6bd83;
+      border-radius: 10px;
+      color: #744b1f;
+      background: #fff4df;
+      font-size: 14px;
+    }
+    .notice strong { display: block; margin-bottom: 4px; color: #5d3716; }
+    .footer {
+      display: flex;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 17px 34px;
+      border-top: 1px solid var(--line);
+      color: var(--muted);
+      font-size: 12px;
+    }
+    .footer a { color: var(--blue); text-decoration: none; }
+    .footer a:hover { text-decoration: underline; }
+    @media (max-width: 700px) {
+      .header { padding: 24px; }
+      .content { padding: 24px; }
+      .footer { padding: 16px 24px; }
+      .summary, .milestones, .budget, .scope, .approval { grid-template-columns: 1fr; }
+      .header { display: block; }
+      .code { display: inline-block; margin-top: 14px; }
+    }
+    @media print {
+      body { background: #fff; }
+      .page { width: 100%; padding: 0; }
+      .card { border: 0; box-shadow: none; }
+    }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <article class="card">
+      <header class="header">
+        <div>
+          <p class="eyebrow">WORK CARD · UNIFIED VERSION</p>
+          <h1>苏州精品游线路动态 HTML 工作卡</h1>
+        </div>
+        <div class="code">负责人 · 张镇源 · 审批与执行共用</div>
+      </header>
+
+      <section class="summary" aria-label="任务摘要">
+        <div class="summary-item"><small>主模块定金</small><strong>¥100</strong></div>
+        <div class="summary-item"><small>违约基准</small><strong>¥105</strong></div>
+        <div class="summary-item"><small>工作卡时限</small><strong>5 天内</strong></div>
+        <div class="summary-item"><small>总周期</small><strong>2 周</strong></div>
+        <div class="summary-item"><small>项目结构</small><strong>主模块 + 模块包</strong></div>
+      </section>
+
+      <div class="content">
+        <section class="section">
+          <h2>任务目标</h2>
+          <p>本卡同时用于领导审批和张镇源执行。将现有苏州精品游线路素材制作成动态 HTML 页面，采用“主模块 + 模块包”的二合一结构推进。主模块保证整体方案落地，模块包按功能体验分类并作为完整交付单元。</p>
+        </section>
+
+        <section class="section">
+          <h2>阶段成果</h2>
+          <div class="milestones">
+            <div class="milestone">
+              <span class="week">工作卡 · 5 天内</span>
+              <h3>返回模块工作卡</h3>
+              <p>按自拟格式完成主模块和模块包的拆分、费用、工期和验收方式。至少提交一个模块包。这个节点返回的是工作卡，不要求交付成品。</p>
+            </div>
+            <div class="milestone">
+              <span class="week">工作卡确认后 · 两周</span>
+              <h3>按模块执行并交付终版</h3>
+              <p>工作卡确认后，按已批准模块完成主体制作、模块更新和最终页面整理。</p>
+            </div>
+          </div>
+        </section>
+
+        <section class="section">
+          <h2>二合一结构</h2>
+          <div class="scope">
+            <div class="scope-box add">
+              <h3>主模块 · 定金 100 元</h3>
+              <p>主模块优先，负责核心基础与整体框架，确保项目完整落地。可使用 AI 辅助制作，但需先明确并完成主模块，再推进模块包。</p>
+            </div>
+            <div class="scope-box out">
+              <h3>模块包 · 按体验维度升级</h3>
+              <p>模块包按视觉沉浸、信息节奏、细节完善等功能体验分类。每个模块包均为完整交付单元，不同模块包单独计费，按需选择，便于统一排期与验收。</p>
+            </div>
+          </div>
+        </section>
+
+        <section class="section">
+          <h2>模块包示例</h2>
+          <div class="scope">
+            <div class="scope-box add">
+              <h3>视觉沉浸</h3>
+              <p>用于强化画面风格、动效层次和视觉氛围。</p>
+            </div>
+            <div class="scope-box out">
+              <h3>信息节奏 / 细节完善</h3>
+              <p>用于优化信息出现节奏、交互反馈和细节表现。具体模块由张镇源自拟。</p>
+            </div>
+          </div>
+        </section>
+
+        <section class="section">
+          <h2>定金与责任</h2>
+          <div class="budget">
+            <div class="money"><small>主模块定金</small><strong>¥100</strong><em>确认启动后支付</em></div>
+            <div class="money"><small>违约基准</small><strong>¥105</strong><em>按双方确认条款执行</em></div>
+          </div>
+        </section>
+
+        <section class="section">
+          <h2>定金与违约规则</h2>
+          <ul>
+            <li>模块定金按所选内容核算，主模块定金 100 元，大型模块定金参考 50 元，中型/小型模块按对应标准计入，具体以工作卡确认为准。</li>
+            <li>项目违约基准为 105 元，定金不退。</li>
+            <li>因甲方中途终止或长期失联导致项目停滞，定金直接转为违约金抵扣，超出部分按约定或实际投入沟通结算。</li>
+            <li>制作方违规时，已收定金不退。</li>
+          </ul>
+          <div class="notice"><strong>双方重点提示</strong>甲方中途终止或长期失联时，定金转为违约金抵扣。制作方如违约，已收定金无需退还。双方应以确认后的工作卡、模块包清单和费用明细为执行依据。</div>
+        </section>
+
+        <section class="section">
+          <h2>模块工作卡</h2>
+          <p>张镇源先在 5 天内返回工作卡，格式由张镇源自拟，再根据确认结果推进主模块和模块包。模块费用由张镇源自行制定并填写。</p>
+          <div class="module-table-wrap" style="margin-top: 14px;">
+            <table class="module-table">
+              <thead>
+                <tr>
+                  <th>主模块 / 模块包</th>
+                  <th>功能内容</th>
+                  <th>费用</th>
+                  <th>交付时间</th>
+                  <th>验收状态</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>主模块</td>
+                  <td>主模块优先，可使用 AI 辅助完成核心基础与整体框架</td>
+                  <td>待定</td>
+                  <td>5 天内返回工作卡</td>
+                  <td>待验收</td>
+                </tr>
+                <tr>
+                  <td>模块包 1（必填）</td>
+                  <td>至少提交一个按功能体验分类的完整模块包</td>
+                  <td>由张镇源填写</td>
+                  <td>确认后排期</td>
+                  <td>待验收</td>
+                </tr>
+                <tr>
+                  <td>模块包 2 / 追加</td>
+                  <td>可选视觉沉浸、信息节奏、细节完善等完整模块包</td>
+                  <td>单独计费</td>
+                  <td>确认后排期</td>
+                  <td>待审批</td>
+                </tr>
+                <tr class="total">
+                  <td colspan="5">至少提交 1 个模块包，不同模块包分别填写费用、排期和验收方式</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <section class="section">
+          <h2>推进方式</h2>
+          <ul>
+            <li>5 天内返回工作卡，不要求交付成品</li>
+            <li>工作卡确认后推进主模块和模块包</li>
+            <li>至少提交 1 个模块包</li>
+            <li>模块包按功能体验分类，每个模块包作为完整交付单元</li>
+            <li>不同模块包单独计费，按模块包搭配统一排期与验收</li>
+            <li>允许使用 AI 辅助制作，最终结果由负责人人工核对并负责</li>
+          </ul>
+        </section>
+
+        <div class="note">说明：本卡采用主模块 + 模块包的二合一结构。主模块负责整体落地，模块包按功能体验分类并整包交付。模块包费用由张镇源自拟，不同模块包单独计费。5 天内返回工作卡，不要求交付成品。</div>
+
+        <section class="approval" aria-label="审批区域">
+          <div class="approval-box"><strong>领导审批意见</strong>□ 同意　□ 需修改　□ 暂缓</div>
+          <div class="approval-box"><strong>张镇源确认 / 日期</strong>____________________________</div>
+        </section>
+      </div>
+
+      <footer class="footer">
+        <span>版本 · 统一工作卡 v1.0</span>
+        <a href="苏州精品游线路-HTML试作.html">查看 HTML 试作</a>
+      </footer>
+    </article>
+  </main>
+</body>
+</html>
