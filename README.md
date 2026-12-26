@@ -4,6 +4,8 @@
 
 ## 从这里开始
 
+使用 Skydive 时，先执行 [Skydive 配置与启动指令](SKYDIVE.md)，由它核对项目、配置 Orca 并启动 A0–A5 的 Codex 会话。
+
 请 Orca 先读 [启动入口](00-START.md) 和 [完整任务说明](01-ORCA-PROMPT.md)，再按 [多窗口协作约定](AGENTS.md) 分派工作。如果已有开发记录，先阅读 [进度交接](docs/PROGRESS.md)，从最近一次验证过的版本继续。
 
 | 首版要回答的问题 | 对应工作 |
